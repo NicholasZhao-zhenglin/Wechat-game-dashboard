@@ -1,0 +1,41 @@
+{
+  "description": "月兔弹珠社 · 微信小游戏",
+  "compileType": "game",
+  "projectname": "LunarBounce",
+  "appid": "",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "urlCheck": true,
+    "minified": true,
+    "compileHotReLoad": false,
+    "uploadWithSourceMap": false,
+    "ignoreUploadUnusedFiles": false,
+    "postcss": false,
+    "compileWorklet": false,
+    "uglifyFileName": false,
+    "packNpmManually": false,
+    "packNpmRelationList": [],
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "useCompilerPlugins": false,
+    "condition": false,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    },
+    "ignoreDevUnusedFiles": false
+  },
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "condition": {},
+  "simulatorPluginLibVersion": {},
+  "isGameTourist": false,
+  "editorSetting": {},
+  "libVersion": "3.18.3"
+}

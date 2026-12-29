@@ -1,0 +1,16 @@
+# 本机工具与测试输出
+.local/
+node_modules/
+coverage/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+# 微信开发者工具、账号配置与签名材料
+project.private.config.json
+*.pem
+*.key
+*.p12
+*.wxapkg
+.env
+.env.*
