@@ -212,8 +212,8 @@ class View {
   map() {
     const {p,g,h,w,t}=this
     this.header('冒险星图')
-    this.round('backward',55,105,'left',32)
-    this.round('forward',335,105,'right',32)
+    if (g.world>0) this.round('backward',55,105,'left',32)
+    if (g.world<3) this.round('forward',335,105,'right',32)
     p.text('0'+(g.world+1)+'   '+w.name,195,99,22,w.color)
     p.text(w.motto,195,132,13,LILAC,false)
     const xs = [104,260,128,276,145,253]
@@ -285,7 +285,8 @@ class View {
       if (eq) p.icon('check',x+55,y-rh/2+29,17,MINT)
       g.button('skin'+i,x,y,152,rh-12)
     }
-    p.text('闯关收集奖星，解锁新的头盔与尾焰',195,h-28,13,LILAC,false)
+    const complete=g.total===MAPS.length*3
+    p.text(complete?'全星达成  ·  月兔弹珠大师':'闯关收集奖星，解锁新的头盔与尾焰',195,h-28,13,complete?GOLD:LILAC,false)
   }
 }
 

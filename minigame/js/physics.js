@@ -238,6 +238,7 @@ class Round {
 
   snapshot() {
     const { level, notify, ...state } = this
+    state.balls = this.balls.map(b => Object.assign({}, b))
     return { version: 1, id: level.id, day: level.day, removed: level.pins.filter(p => !p.alive).map(p => p.id), state }
   }
 

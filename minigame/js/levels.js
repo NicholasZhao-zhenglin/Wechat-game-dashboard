@@ -89,6 +89,16 @@ const RADII = { peg: 10, star: 15, bumper: 19, charge: 14, bomb: 14, gate: 17, s
 const WIDTH = 390
 const HEIGHT = 538
 
+// 同列保持等距，按关卡将横排弯成弧线、波浪或斜坡。
+function bend(index, x) {
+  const u = (x - 195) / 156
+  if ([1, 3, 10, 13, 22].includes(index)) return (index === 3 ? -1 : 1) * (14 - 30 * u * u)
+  if ([4, 7, 14, 19].includes(index)) return Math.sin(u * Math.PI * 1.3) * 15
+  if ([6, 8, 15, 21].includes(index)) return u * (index % 2 ? -17 : 17)
+  if ([11, 16, 18, 20].includes(index)) return 13 * Math.cos(2 * u * Math.PI)
+  return 0
+}
+
 function dateKey(date) {
   const d = date || new Date()
   return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate()
@@ -103,7 +113,7 @@ function randomFor(seed) {
 
 function createLevel(id, day) {
   const daily = !!day
-  const random = randomFor(day || id + 17)
+  const random = randomFor(daily ? Math.imul(day, 2654435761) : id + 17)
   const index = daily ? 7 + Math.floor(random() * (MAPS.length - 7)) : id
   const [name, balls, rows] = MAPS[index]
   const pins = []
@@ -116,7 +126,7 @@ function createLevel(id, day) {
       const type = TYPES[row[i]]
       if (!type) continue
       const x = WIDTH / 2 + (i - (row.length - 1) * 0.5) * 39 * (mirror ? -1 : 1)
-      pins.push({ type, x, y, r: RADII[type], id: pins.length, alive: true })
+      pins.push({ type, x, y: y + bend(index, x), r: RADII[type], id: pins.length, alive: true })
     }
   }
   if (daily) {

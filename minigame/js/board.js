@@ -121,7 +121,8 @@ function basket(ui, r) {
 function guide(ui, r) {
   const {p,c,g,t}=ui
   const shooting = r.state==='aim'
-  const assist = (shooting && !g.gesture && !r.shots && g.profile.tutorial) || (r.canDash && g.coach>0 && !g.gesture)
+  const assist = (shooting && !g.gesture && !r.shots && !r.level.id && g.profile.tutorial) ||
+    (r.canDash && g.coach>0 && !g.gesture)
   if (!shooting && g.gesture!=='dash' && !assist) return
   const pin = r.level.pins.find(q=>q.type==='star' && q.alive)
   if (!pin) return
@@ -157,11 +158,12 @@ function guide(ui, r) {
       p.arc(x,y,radius,a,a+1,null,color,2.5)
     }
     if (assist) {
-      const s=x>246?-1:1
-      const width=shooting?82:88
-      const cx=x+s*(width/2+31)
-      p.box(cx-width/2,y-14,width,28,14,INK,color,1.5)
-      p.text(shooting?'瞄准金星':'点我冲刺',cx,y,13,color)
+      // 指引固定在发射座两侧，避开场上相邻的金星和机关。
+      const cx=x<195 ? 78 : 312
+      const width=shooting?86:96
+      p.box(cx-width/2,38,width,29,14,INK,color,1.5)
+      p.text(shooting?'瞄准金星':'点击金星冲刺',cx,53,13,color)
+      p.poly([x-5,y-33,x+5,y-33,x,y-26],color,INK,1)
     }
   }
 }

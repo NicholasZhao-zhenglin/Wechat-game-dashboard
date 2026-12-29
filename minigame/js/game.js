@@ -1,6 +1,6 @@
 'use strict'
 
-const { Round, STEP, START, HEIGHT, clamp } = require('./physics')
+const { Round, STEP, HEIGHT, clamp } = require('./physics')
 const { MAPS, dateKey } = require('./levels')
 const { read, stars, unlocked, saveRecord, KEY, SKINS } = require('./progress')
 const { COLORS, GOLD, MINT, WHITE } = require('./art')
@@ -23,7 +23,6 @@ class Game {
     this.modal = ''
     this.ready = false
     this.visible = true
-    this.playAudio = false
     this.round = null
     this.world = Math.floor(this.profile.current / 6)
     this.buttons = []
@@ -151,7 +150,6 @@ class Game {
     if (!this.ready || !this.visible || !Number.isFinite(x + y)) return
     const by = y - this.boardY
     if (kind === 'down') {
-      this.playAudio = true
       this.platform.music(this.profile.music)
       const id = this.find(x, y)
       if (id) this.touch = { id, x, y }
@@ -315,7 +313,7 @@ class Game {
             this.sound('launch', .7, 1.35)
           }
         }
-        if (this.profile.tutorial && !this.taught && r.canDash) {
+        if (this.profile.tutorial && !this.taught && r.canDash && r.left) {
           this.taught = true
           this.coach = 2.6
         }

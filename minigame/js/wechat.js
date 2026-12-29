@@ -34,8 +34,8 @@ function platform() {
     const scale = Math.min(w / 390, (h - top - bottom) / 700)
     const height = Math.min(870, (h - top - bottom) / scale)
     return {
-      w, h, dpr, height, scale, left: (w - 390 * scale) / 2,
-      top: top + (h - top - bottom - height * scale) / 2
+      w, h, dpr, height, scale, left: Math.max(0, w - 390 * scale) / 2,
+      top: top + Math.max(0, h - top - bottom - height * scale) / 2
     }
   }
   function track(name) {
